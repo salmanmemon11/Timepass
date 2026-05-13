@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student List</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+
+<h1>Registered Student List</h1>
+
+<table border="1" cellpadding="10">
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Age</th>
+
+            <th>Email</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody id="studentTable">
+
+    </tbody>
+
+</table>
+
+<script>
+
+$(document).ready(function () {
+
+    // Get Data From Local Storage
+    let students =
+        JSON.parse(localStorage.getItem("students")) || [];
+
+    let output = "";
+
+    // Loop Through Array
+    students.forEach(function(student) {
+
+        output += `
+
+            <tr>
+
+                <td>${student.name}</td>
+
+                <td>${student.age}</td>
+
+                <td>${student.email}</td>
+
+            </tr>
+
+        `;
+    });
+
+    // Display Data
+    $("#studentTable").html(output);
+
+});
+
+</script>
+
+</body>
+</html>

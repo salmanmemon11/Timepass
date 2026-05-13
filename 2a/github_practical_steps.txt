@@ -1,0 +1,190 @@
+
+GITHUB PRACTICAL - STEP BY STEP COMMANDS
+========================================
+
+Practical:
+Create GitHub repository and push code using Git commands.
+
+------------------------------------------------------------
+STEP 1: Create Project Folder
+------------------------------------------------------------
+
+Command:
+mkdir github-demo
+cd github-demo
+
+Explanation:
+Creates a new project folder and moves into it.
+
+
+------------------------------------------------------------
+STEP 2: Create index.html File
+------------------------------------------------------------
+
+Command:
+touch index.html
+
+Open the file and add the following code:
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My GitHub Project</title>
+</head>
+<body>
+    <h1>Welcome to My Repository</h1>
+    <p>This project is pushed using Git commands.</p>
+</body>
+</html>
+
+
+------------------------------------------------------------
+STEP 3: Create README File
+------------------------------------------------------------
+
+Command:
+touch README.md
+
+Explanation:
+Creates README file for project description.
+
+
+------------------------------------------------------------
+STEP 4: Initialize Git Repository
+------------------------------------------------------------
+
+Command:
+git init
+
+Explanation:
+Initializes local Git repository.
+
+
+------------------------------------------------------------
+STEP 5: Check Git Status
+------------------------------------------------------------
+
+Command:
+git status
+
+Explanation:
+Shows current status of files.
+
+
+------------------------------------------------------------
+STEP 6: Add Files to Staging Area
+------------------------------------------------------------
+
+Command:
+git add .
+
+Explanation:
+Adds all files to staging area.
+
+
+------------------------------------------------------------
+STEP 7: Commit Files
+------------------------------------------------------------
+
+Command:
+git commit -m "Initial commit"
+
+Explanation:
+Creates first project snapshot.
+
+
+------------------------------------------------------------
+STEP 8: Create Repository on GitHub
+------------------------------------------------------------
+
+1. Open GitHub website.
+2. Click on New Repository.
+3. Enter repository name:
+   github-demo
+4. Click Create Repository.
+
+Important:
+Do NOT initialize with README if already created locally.
+
+
+------------------------------------------------------------
+STEP 9: Connect Local Repository with GitHub
+------------------------------------------------------------
+
+Command:
+git remote add origin https://github.com/yourusername/github-demo.git
+
+Explanation:
+Connects local repository with remote GitHub repository.
+
+
+------------------------------------------------------------
+STEP 10: Rename Branch to Main
+------------------------------------------------------------
+
+Command:
+git branch -M main
+
+
+------------------------------------------------------------
+STEP 11: Push Code to GitHub
+------------------------------------------------------------
+
+Command:
+git push -u origin main
+
+Explanation:
+Uploads project files to GitHub repository.
+
+
+------------------------------------------------------------
+FINAL OUTPUT
+------------------------------------------------------------
+
+- Repository created successfully
+- Files uploaded to GitHub
+- Version control enabled
+
+
+------------------------------------------------------------
+IMPORTANT GIT COMMANDS SUMMARY
+------------------------------------------------------------
+
+git init
+git status
+git add .
+git commit -m "message"
+git remote add origin URL
+git branch -M main
+git push -u origin main
+
+
+------------------------------------------------------------
+VIVA QUESTIONS
+------------------------------------------------------------
+
+1. What is Git?
+Git is a distributed version control system.
+
+2. What is GitHub?
+GitHub is a cloud platform used to host Git repositories.
+
+3. What is a repository?
+A repository is storage space for project files and history.
+
+4. What is commit?
+A commit is a saved snapshot of changes.
+
+5. What is git add?
+It adds files to staging area.
+
+6. Difference between Git and GitHub?
+
+Git:
+- Local version control tool
+
+GitHub:
+- Online hosting platform
+
+
+END OF PRACTICAL

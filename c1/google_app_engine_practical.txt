@@ -1,0 +1,59 @@
+
+GOOGLE APP ENGINE PRACTICAL GUIDE
+
+1. Install Python and check using:
+python --version
+
+2. Install Google Cloud SDK.
+
+3. Run:
+gcloud init
+
+4. Open Desktop:
+cd OneDrive\Desktop
+
+5. Create project folder:
+mkdir hello-app
+
+6. Open folder:
+cd hello-app
+
+7. Create files:
+type nul > main.py
+type nul > app.yaml
+
+8. Install Flask:
+pip install flask
+
+9. Open VS Code:
+code .
+
+10. Paste in main.py:
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello():
+    return "Hello World from Google App Engine"
+
+if __name__ == '__main__':
+    app.run(host='127.0.0.1', port=8080, debug=True)
+
+11. Paste in app.yaml:
+
+runtime: python311
+
+entrypoint: python main.py
+
+12. Run:
+python main.py
+
+13. Open:
+http://127.0.0.1:8080
+
+14. Optional deployment commands:
+gcloud app create
+gcloud app deploy
+gcloud app browse

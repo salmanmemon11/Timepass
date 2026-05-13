@@ -1,0 +1,194 @@
+DOCKER CONTAINER ENVIRONMENT PRACTICAL
+==========================================
+
+Practical:
+Create Docker Container Environment using Docker Desktop and Node.js
+
+
+------------------------------------------------------------
+FILE 1 : Dockerfile
+------------------------------------------------------------
+
+FROM node:alpine
+COPY . /partb
+CMD node /partb/umar.js
+
+
+------------------------------------------------------------
+FILE 2 : umar.js
+------------------------------------------------------------
+
+console.log("Name: Umar Dalal")
+console.log("Class: TE")
+console.log("SUbject: LP-II")
+console.log("Assignment-2B")
+
+
+------------------------------------------------------------
+STEP BY STEP TERMINAL COMMANDS
+------------------------------------------------------------
+
+STEP 1 : Check Docker Version
+
+Command:
+docker --version
+
+
+Expected Output:
+Docker version 29.4.3
+
+
+------------------------------------------------------------
+
+STEP 2 : Execute Node.js File
+
+Command:
+node umar.js
+
+
+Expected Output:
+Name: Umar Dalal
+Class: TE
+SUbject: LP-II
+Assignment-2B
+
+
+------------------------------------------------------------
+
+STEP 3 : Build Docker Image
+
+Command:
+docker build -t partb .
+
+
+Explanation:
+docker build  -> Builds Docker image
+-t partb      -> Assigns image name as partb
+.             -> Uses current directory
+
+
+------------------------------------------------------------
+
+STEP 4 : Check Docker Images
+
+Command:
+docker images
+
+
+Expected Output:
+partb:latest
+ubuntu:latest
+
+
+------------------------------------------------------------
+
+STEP 5 : Check Running Containers
+
+Command:
+docker ps
+
+
+Explanation:
+Displays currently running containers.
+
+
+------------------------------------------------------------
+
+STEP 6 : Run Docker Container
+
+Command:
+docker run partb
+
+
+Expected Output:
+Name: Umar Dalal
+Class: TE
+SUbject: LP-II
+Assignment-2B
+
+
+Explanation:
+Runs Node.js application inside Docker container.
+
+
+------------------------------------------------------------
+
+STEP 7 : Check Running Containers Again
+
+Command:
+docker ps
+
+
+Explanation:
+No container will appear because the program execution completes and container stops automatically.
+
+
+------------------------------------------------------------
+
+STEP 8 : View All Containers
+
+Command:
+docker ps -a
+
+
+Expected Output:
+Container status shows:
+Exited (0)
+
+
+Explanation:
+Exited (0) means program executed successfully without errors.
+
+
+------------------------------------------------------------
+IMPORTANT DOCKER COMMANDS
+------------------------------------------------------------
+
+docker --version
+docker build -t partb .
+docker images
+docker ps
+docker run partb
+docker ps -a
+
+
+------------------------------------------------------------
+OUTPUT OF PRACTICAL
+------------------------------------------------------------
+
+1. Docker Desktop installed successfully
+2. Docker image created successfully
+3. Docker container executed successfully
+4. Node.js application executed inside container
+5. Output displayed successfully
+
+
+------------------------------------------------------------
+VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Docker?
+Docker is a containerization platform used to create and run containers.
+
+Q2. What is Dockerfile?
+A text file containing instructions to build Docker images.
+
+Q3. What is Docker Image?
+A packaged template used to create containers.
+
+Q4. What is Docker Container?
+A running instance of Docker image.
+
+Q5. What does docker build do?
+Builds Docker image from Dockerfile.
+
+Q6. What does docker run do?
+Creates and runs Docker container.
+
+Q7. What does Exited (0) mean?
+Program executed successfully without errors.
+
+
+------------------------------------------------------------
+END OF PRACTICAL
+------------------------------------------------------------

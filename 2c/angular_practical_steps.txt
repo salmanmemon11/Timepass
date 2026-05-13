@@ -1,0 +1,268 @@
+
+ANGULAR PRACTICAL – REGISTER USER, LOGIN USER & SHOW USER DATA ON PROFILE COMPONENT
+===================================================================================
+
+Problem Statement:
+Create an Angular application which will do following actions:
+1. Register User
+2. Login User
+3. Show User Data on Profile Component
+
+STEP 1 – Install Angular CLI
+npm install -g @angular/cli
+
+STEP 2 – Create Angular Project
+ng new assn --no-standalone
+
+Select:
+- CSS
+- No for SSR
+
+Move inside project:
+cd assn
+
+STEP 3 – Run Project
+ng serve
+
+Open:
+http://localhost:4200
+
+STEP 4 – Create Components
+ng g c registration
+ng g c login
+ng g c home
+
+STEP 5 – Rename Files
+
+Rename:
+app-module.ts → app.module.ts
+
+Rename:
+app-routing-module.ts → app-routing.module.ts
+
+STEP 6 – app-routing.module.ts
+
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+import { RegistrationComponent } from './registration/registration';
+import { LoginComponent } from './login/login';
+import { HomeComponent } from './home/home';
+
+const routes: Routes = [
+
+  { path: '', redirectTo: '/register', pathMatch: 'full' },
+
+  { path: 'register', component: RegistrationComponent },
+
+  { path: 'login', component: LoginComponent },
+
+  { path: 'home', component: HomeComponent }
+
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+
+export class AppRoutingModule { }
+
+STEP 7 – app.module.ts
+
+import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { AppRoutingModule } from './app-routing.module';
+import { App } from './app';
+
+import { HomeComponent } from './home/home';
+import { RegistrationComponent } from './registration/registration';
+import { LoginComponent } from './login/login';
+
+@NgModule({
+  declarations: [
+    App,
+    HomeComponent,
+    RegistrationComponent,
+    LoginComponent
+  ],
+
+  imports: [
+    BrowserModule,
+    AppRoutingModule
+  ],
+
+  providers: [provideBrowserGlobalErrorListeners()],
+
+  bootstrap: [App],
+})
+
+export class AppModule {}
+
+STEP 8 – app.html
+
+<router-outlet></router-outlet>
+
+STEP 9 – registration.html
+
+<h2>Register</h2>
+
+<form>
+
+  <div>
+    <label for="name">Name</label>
+    <input type="text" id="username" name="username" required />
+  </div>
+
+  <div>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required />
+  </div>
+
+</form>
+
+<button type="button" routerLink="/home">
+Register
+</button>
+
+<p>
+Already have an account?
+<a routerLink="/login">Login</a>
+</p>
+
+STEP 10 – login.html
+
+<h2>Login</h2>
+
+<form>
+
+  <div>
+    <label for="name">Name</label>
+    <input type="text" id="username" name="username" required />
+  </div>
+
+  <div>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required />
+  </div>
+
+</form>
+
+<button type="button" routerLink="/home">
+Login
+</button>
+
+<p>
+Already have an account?
+<a routerLink="/register">Register</a>
+</p>
+
+STEP 11 – home.ts
+
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-home',
+  standalone: false,
+  templateUrl: './home.html',
+  styleUrl: './home.css'
+})
+
+export class HomeComponent {
+
+  displayname = '';
+  displayemail = '';
+  displaycontact = '';
+
+  getValue(name: string, email: string, contact: string) {
+
+    this.displayname = name;
+    this.displayemail = email;
+    this.displaycontact = contact;
+
+  }
+
+}
+
+STEP 12 – home.html
+
+<div class="profile-container">
+
+<h1>User Profile Component</h1>
+
+<hr>
+
+<input
+type="text"
+#name
+placeholder="Enter Your Name">
+
+<br><br>
+
+<input
+type="email"
+#email
+placeholder="Enter Your Email">
+
+<br><br>
+
+<input
+type="text"
+#contact
+placeholder="Enter Contact Number">
+
+<br><br>
+
+<button
+(click)="getValue(name.value, email.value, contact.value)">
+Submit
+</button>
+
+<hr>
+
+<h2>Profile Details</h2>
+
+<p>
+<strong>Name:</strong>
+{{displayname}}
+</p>
+
+<p>
+<strong>Email:</strong>
+{{displayemail}}
+</p>
+
+<p>
+<strong>Contact:</strong>
+{{displaycontact}}
+</p>
+
+<br>
+
+<button routerLink="/login">
+Logout
+</button>
+
+</div>
+
+STEP 13 – CSS Styling
+Apply registration.css, login.css and home.css styles as discussed.
+
+STEP 14 – Run Project
+
+ng serve
+
+OUTPUT:
+1. Registration Page
+2. Login Page
+3. User Profile Page
+4. User Data Display on Profile Component
+
+Angular Concepts Used:
+1. Components
+2. Routing
+3. Event Binding
+4. Interpolation
+5. Template Reference Variables
+6. CSS Styling

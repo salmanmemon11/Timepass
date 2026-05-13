@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajax 2 - Display Student Data</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    form { max-width: 400px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    label { font-weight: bold; }
+    input { width: 100%; padding: 8px; margin: 8px 0; }
+    button { background: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; }
+    button:hover { background: #1e7e34; }
+  </style>
+</head>
+<body>
+  <h1>Student Details</h1>
+  <form>
+    <label for="studentName">Name:</label>
+    <input type="text" id="studentName" name="studentName" readonly>
+
+    <label for="studentAge">Age:</label>
+    <input type="number" id="studentAge" name="studentAge" readonly>
+
+    <label for="studentEmail">Email:</label>
+    <input type="email" id="studentEmail" name="studentEmail" readonly>
+
+    <button type="button" id="btn-1">Refresh Data</button>
+    <button type="button" id="backBtn">Back to Registration</button>
+  </form>
+
+  <script>
+    $(document).ready(function() {
+      
+      const var1 = localStorage.getItem("studentData");
+      if(var1) {
+        const myobj = JSON.parse(var1);
+        $("#studentName").val(myobj.name);
+        $("#studentAge").val(myobj.age);
+        $("#studentEmail").val(myobj.email);
+      } else {
+        alert("No student data found. Please submit the form first.");
+      }
+
+    
+      $("#btn-1").click(function() {
+        const var1 = localStorage.getItem("studentData");
+        if(var1) {
+          const myobj = JSON.parse(var1);
+          $("#studentName").val(myobj.name);
+          $("#studentAge").val(myobj.age);
+          $("#studentEmail").val(myobj.email);
+        }
+      });
+
+    
+      $("#backBtn").click(function() {
+        window.location.href = "ajax1.html";
+      });
+    });
+  </script>
+</body>
+</html>

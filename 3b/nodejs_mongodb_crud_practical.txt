@@ -1,0 +1,493 @@
+
+PRACTICAL – CREATE FOUR APIs USING NODE.JS, EXPRESSJS AND MONGODB FOR CRUD OPERATIONS
+======================================================================================
+
+Problem Statement:
+------------------
+Create four APIs using Node.js, Express.js and MongoDB for CRUD Operations for Student Data Management.
+
+
+TECHNOLOGIES USED:
+------------------
+1. Node.js
+2. Express.js
+3. MongoDB
+4. Mongoose
+5. Postman
+
+
+STEP 1 – Install MongoDB
+------------------------
+
+Download MongoDB Community Server:
+
+https://www.mongodb.com/try/download/community
+
+Install MongoDB with default settings.
+
+After installation:
+1. Open Services
+2. Verify MongoDB service is running
+
+OR
+
+Use MongoDB Compass:
+https://www.mongodb.com/products/compass
+
+
+STEP 2 – Create Project Folder
+------------------------------
+
+1. Create a folder:
+
+   student-api
+
+2. Open folder in VS Code
+
+
+STEP 3 – Initialize Node Project
+--------------------------------
+
+Open VS Code terminal and run:
+
+npm init -y
+
+
+STEP 4 – Install Required Packages
+----------------------------------
+
+Run:
+
+npm install express mongoose cors nodemon
+
+Explanation:
+------------
+1. express   → Server framework
+2. mongoose → MongoDB connection
+3. cors      → Allow API requests
+4. nodemon   → Auto restart server
+
+
+STEP 5 – Create Project Structure
+---------------------------------
+
+student-api
+│
+├── node_modules
+├── package.json
+├── package-lock.json
+├── server.js
+│
+├── models
+│   └── Student.js
+│
+├── routes
+│   └── studentRoutes.js
+│
+└── controllers
+    └── studentController.js
+
+
+STEP 6 – Create Student Model
+-----------------------------
+
+Inside models folder create:
+Student.js
+
+Paste following code:
+
+============================================================
+
+const mongoose = require("mongoose");
+
+const studentSchema = new mongoose.Schema({
+
+    name: {
+        type: String,
+        required: true
+    },
+
+    rollno: {
+        type: Number,
+        required: true
+    },
+
+    course: {
+        type: String,
+        required: true
+    },
+
+    email: {
+        type: String,
+        required: true
+    }
+
+});
+
+module.exports = mongoose.model("Student", studentSchema);
+
+============================================================
+
+
+STEP 7 – Create Controller File
+-------------------------------
+
+Inside controllers folder create:
+studentController.js
+
+Paste following code:
+
+============================================================
+
+const Student = require("../models/Student");
+
+
+// CREATE STUDENT
+exports.createStudent = async (req, res) => {
+
+    try {
+
+        const student = new Student(req.body);
+
+        await student.save();
+
+        res.status(201).json(student);
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+
+};
+
+
+// GET ALL STUDENTS
+exports.getStudents = async (req, res) => {
+
+    try {
+
+        const students = await Student.find();
+
+        res.json(students);
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+
+};
+
+
+// UPDATE STUDENT
+exports.updateStudent = async (req, res) => {
+
+    try {
+
+        const student = await Student.findByIdAndUpdate(
+
+            req.params.id,
+            req.body,
+            { new: true }
+
+        );
+
+        res.json(student);
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+
+};
+
+
+// DELETE STUDENT
+exports.deleteStudent = async (req, res) => {
+
+    try {
+
+        await Student.findByIdAndDelete(req.params.id);
+
+        res.json({
+            message: "Student Deleted Successfully"
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+
+};
+
+============================================================
+
+
+STEP 8 – Create Routes File
+---------------------------
+
+Inside routes folder create:
+studentRoutes.js
+
+Paste following code:
+
+============================================================
+
+const express = require("express");
+
+const router = express.Router();
+
+const {
+
+    createStudent,
+    getStudents,
+    updateStudent,
+    deleteStudent
+
+} = require("../controllers/studentController");
+
+
+// CREATE
+router.post("/students", createStudent);
+
+
+// READ
+router.get("/students", getStudents);
+
+
+// UPDATE
+router.put("/students/:id", updateStudent);
+
+
+// DELETE
+router.delete("/students/:id", deleteStudent);
+
+
+module.exports = router;
+
+============================================================
+
+
+STEP 9 – Create Main Server File
+--------------------------------
+
+Create:
+server.js
+
+Paste following code:
+
+============================================================
+
+const express = require("express");
+
+const mongoose = require("mongoose");
+
+const cors = require("cors");
+
+const studentRoutes = require("./routes/studentRoutes");
+
+const app = express();
+
+const PORT = 3000;
+
+
+// MIDDLEWARE
+app.use(cors());
+
+app.use(express.json());
+
+
+// DATABASE CONNECTION
+mongoose.connect("mongodb://127.0.0.1:27017/studentdb")
+
+.then(() => {
+
+    console.log("MongoDB Connected Successfully");
+
+})
+
+.catch((error) => {
+
+    console.log(error);
+
+});
+
+
+// ROUTES
+app.use("/api", studentRoutes);
+
+
+// SERVER
+app.listen(PORT, () => {
+
+    console.log(`Server running at http://localhost:${PORT}`);
+
+});
+
+============================================================
+
+
+STEP 10 – Update package.json
+-----------------------------
+
+Inside package.json replace:
+
+"scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1"
+}
+
+WITH
+
+"scripts": {
+  "start": "nodemon server.js"
+}
+
+
+STEP 11 – Start Server
+----------------------
+
+Run:
+
+npm start
+
+Output:
+
+MongoDB Connected Successfully
+Server running at http://localhost:3000
+
+
+STEP 12 – Install Postman
+-------------------------
+
+Download Postman:
+
+https://www.postman.com/downloads/
+
+
+STEP 13 – Test CRUD APIs
+------------------------
+
+
+1. CREATE API
+--------------
+
+Method:
+POST
+
+URL:
+http://localhost:3000/api/students
+
+Body → raw → JSON
+
+{
+    "name": "Umar",
+    "rollno": 101,
+    "course": "TE IT",
+    "email": "umar@gmail.com"
+}
+
+
+2. READ API
+------------
+
+Method:
+GET
+
+URL:
+http://localhost:3000/api/students
+
+
+3. UPDATE API
+--------------
+
+Method:
+PUT
+
+URL:
+http://localhost:3000/api/students/PASTE_ID_HERE
+
+Body:
+
+{
+    "name": "Umar Dalal",
+    "rollno": 101,
+    "course": "TE IT",
+    "email": "umardalal@gmail.com"
+}
+
+
+4. DELETE API
+--------------
+
+Method:
+DELETE
+
+URL:
+http://localhost:3000/api/students/PASTE_ID_HERE
+
+
+STEP 14 – MongoDB Compass Verification
+--------------------------------------
+
+1. Open MongoDB Compass
+2. Connect to:
+
+mongodb://127.0.0.1:27017
+
+3. Open database:
+studentdb
+
+4. Open collection:
+students
+
+
+OUTPUT:
+-------
+1. Create Student API
+2. Read Student API
+3. Update Student API
+4. Delete Student API
+5. Student data stored in MongoDB
+
+
+API SUMMARY:
+------------
+
+1. POST   → Create Student
+2. GET    → Read Students
+3. PUT    → Update Student
+4. DELETE → Delete Student
+
+
+COMMANDS USED:
+--------------
+
+npm init -y
+
+npm install express mongoose cors nodemon
+
+npm start
+
+
+CONCEPTS USED:
+--------------
+
+1. REST API
+2. Express Routing
+3. MongoDB Database
+4. Mongoose Schema
+5. CRUD Operations
+6. Middleware
+7. JSON Data Handling
+
